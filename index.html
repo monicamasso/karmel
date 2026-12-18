@@ -149,7 +149,7 @@ nav .btn{padding:11px 18px;color:var(--creme)}
 .trab small{text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .mais{text-align:center;margin-top:30px}
 /* podcast */
-.podcast{background:linear-gradient(180deg,rgba(28,10,18,0) 0,rgba(28,10,18,0) 30%,rgba(28,10,18,.55) 70%,rgba(28,10,18,.96) 100%),url(img/podcast-fundo.svg) center/cover no-repeat,#D63C7B;color:#FBF7E6;padding:96px 0 92px;position:relative}
+.podcast{background:linear-gradient(180deg,rgba(28,10,18,0) 0,rgba(28,10,18,0) 30%,rgba(28,10,18,.55) 70%,rgba(28,10,18,.96) 100%),url(img/podcast-fundo.webp) center/cover no-repeat,#CD3973;color:#FBF7E6;padding:96px 0 92px;position:relative}
 .pod{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:64px;align-items:center;position:relative}
 .pod-esq img{width:100%;height:auto;margin-bottom:22px}
 .pod-esq h2{font-size:clamp(2rem,3.2vw,3rem);line-height:1;margin-bottom:16px}
@@ -181,35 +181,43 @@ nav .btn{padding:11px 18px;color:var(--creme)}
 .nota-serv{margin-top:36px;max-width:60ch;font-size:12px;color:var(--terra)}
 
 /* números */
-.numeros{background:var(--creme);padding:110px 0 0}
-.metricas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
-.metrica{background:var(--ceu);padding:28px 20px 24px;text-align:center}
-.metrica strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1;color:var(--sceptre)}
-.metrica span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
-.nota-m{margin:0 0 56px;color:var(--terra);font-size:12.5px}
-.sub{font-family:var(--mao);font-size:2.4rem;color:var(--bordo);margin-bottom:16px;line-height:1.1}
-.casos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:100px}
-.caso{background:var(--amarelo);padding:26px 24px}
-.caso b{font-family:var(--serif);font-weight:400;font-size:3rem;line-height:1;color:var(--bordo);display:block}
-.caso h3{font-family:var(--serif);font-weight:400;font-size:1.4rem;margin:8px 0 4px;line-height:1.1}
-.caso p{font-size:12.5px}
-.reviews{background:var(--sceptre);color:var(--amarelo);position:relative;padding:130px 0 110px;margin-top:0}
-.onda{position:absolute;top:-1px;left:0;width:100%;height:70px;display:block;transform:translateY(-67px)}
-.reviews .titulo{text-align:center;margin-bottom:54px}
-.reviews .titulo .mao{font-size:3.2rem;color:var(--rosa);display:block;margin-bottom:-8px}
-.reviews .titulo .cap{font-size:clamp(2.4rem,5vw,4rem)}
-.deps{display:grid;grid-template-columns:repeat(2,1fr);gap:46px 54px;max-width:960px;margin:0 auto}
-.dep{text-align:center}
-.estrelas{color:var(--rosa);letter-spacing:.3em;font-size:12px;margin-bottom:10px}
-.dep p{font-size:13px;max-width:36ch;margin:0 auto 12px}
-.dep cite{font-style:normal;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--rosa)}
+.numeros{background:var(--sceptre);color:var(--amarelo);padding:96px 0}
+.numeros .mini{color:var(--rosa);margin-bottom:22px}
+.num-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:46px}
+.num-cab>p{max-width:42ch;font-size:12.5px;color:rgba(245,239,198,.8)}
+.metricas{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(245,239,198,.35);border-bottom:1px solid rgba(245,239,198,.35)}
+.metrica{padding:30px 22px;border-right:1px solid rgba(245,239,198,.25);text-align:center}
+.metrica:last-child{border-right:0}
+.metrica strong{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(2.6rem,4.6vw,4rem);line-height:1;color:var(--amarelo)}
+.metrica span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa)}
+.num-meio{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;margin-top:56px;align-items:start}
+.pub h3{font:400 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--rosa);margin-bottom:18px}
+.pub-l{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.pub-l strong{font:400 2.2rem/1 var(--serif);letter-spacing:-.03em}
+.pub-l div{height:10px;background:rgba(245,239,198,.2)}
+.pub-l div i{display:block;height:100%;background:var(--amarelo)}
+.pub small{display:block;font-size:11px;opacity:.75;padding-left:110px;margin:2px 0 16px}
+.dep-pal{border-left:2px solid var(--rosa);padding-left:30px}
+.dep-pal blockquote{font-family:var(--serif);font-size:clamp(1.7rem,2.8vw,2.5rem);line-height:1.15;letter-spacing:-.03em;min-height:3.5em}
+.dep-pal cite{display:block;margin-top:16px;font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--rosa)}
+.pontos{display:flex;gap:8px;margin-top:20px}
+.pontos button{width:34px;height:14px;background:none;border:0;cursor:pointer;position:relative}
+.pontos button::after{content:"";position:absolute;left:0;right:0;top:5px;height:3px;background:rgba(245,239,198,.3)}
+.pontos button[aria-current="true"]::after{background:var(--amarelo)}
 
 /* contato */
 .contato{background:var(--bordo);color:var(--amarelo);padding:110px 0}
-.contato-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:start}
-.contato h2{margin:10px 0 18px;color:var(--amarelo)}
-.contato .mini{color:var(--rosa)}
-.contato .lead{max-width:44ch;margin-bottom:30px}
+.contato-card{display:grid;grid-template-columns:.9fr 1.1fr;background:var(--creme);color:var(--java);box-shadow:0 30px 50px -20px rgba(0,0,0,.55)}
+.contato-foto{position:relative;min-height:560px}
+.contato-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.contato-foto b{position:absolute;left:28px;bottom:26px;font:400 2.6rem/1 var(--mao);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.contato-txt{padding:56px 52px}
+.contato h2{margin:10px 0 14px;color:var(--java)}
+.contato .mini{color:var(--bordo)}
+.contato .lead{max-width:42ch;margin-bottom:26px}
+.contato input,.contato textarea{border:0;border-bottom:1px solid var(--java);background:transparent;color:var(--java);padding:12px 2px}
+.contato input::placeholder,.contato textarea::placeholder{color:rgba(35,24,21,.4)}
+.contato .ok{border-color:var(--bordo)}
 form{display:grid;gap:18px}
 label{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
 input,textarea{width:100%;font:400 14px var(--mono);padding:14px 16px;border:1px solid rgba(245,239,198,.45);background:rgba(255,255,255,.07);color:var(--creme);border-radius:0}
@@ -218,18 +226,16 @@ textarea{min-height:140px;resize:vertical}
 .ok{display:none;border:1px solid var(--amarelo);padding:30px;text-align:center}
 .ok.on{display:block}
 .ok h3{font-family:var(--serif);font-weight:400;font-size:2.4rem;text-transform:uppercase}
-.canais{display:grid;gap:12px;margin-bottom:30px}
-.canal{display:flex;justify-content:space-between;align-items:center;gap:14px;text-decoration:none;border-bottom:1px solid rgba(245,239,198,.35);padding:16px 0;transition:padding .2s}
-.canal:hover{padding-left:10px}
-.canal b{font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1;text-transform:uppercase}
-.canal span{font-size:12px;overflow-wrap:anywhere;text-align:right}
-.pola-c{position:relative;width:min(260px,70%);margin-left:auto;background:#fff;padding:10px 10px 42px;transform:rotate(3deg);box-shadow:0 16px 30px rgba(0,0,0,.4)}
-.pola-c img{aspect-ratio:4/5;object-fit:cover;width:100%;height:auto}
-.pola-c .leg{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:var(--mao);color:var(--java);font-size:1.5rem}
+.canais{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid rgba(35,24,21,.3);font-size:12px}
+.canal{text-decoration:none;display:block}
+.canal b{display:block;font:500 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--bordo)}
+.canal span{overflow-wrap:anywhere}
+.canal:hover span{text-decoration:underline}
 
-footer.rod{background:var(--java);color:var(--amarelo);padding:60px 0 40px;text-align:center}
-.rod .logo{font-size:3.2rem;color:var(--amarelo);display:block;margin-bottom:14px}
-.redes{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-bottom:22px}
+footer.rod{background:var(--java);color:var(--amarelo);padding:46px 0}
+.rod .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.rod .logo{font-size:2.4rem;line-height:1;color:var(--amarelo)}
+.redes{display:flex;gap:26px;flex-wrap:wrap}
 .redes a{font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--rosa)}
 .rod p{font-size:11.5px;opacity:.8}
 
@@ -269,7 +275,7 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:60px 0 40px;text-
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;box-shadow:inset 0 0 160px rgba(77,14,18,.28)}
 .hero-foto{mix-blend-mode:normal;z-index:2}
 .hero h1{z-index:1}
-.destaques,.numeros{background-image:var(--tex),var(--tex2)}
+.destaques{background-image:var(--tex),var(--tex2)}
 .pagina{background-image:var(--tex),var(--tex2)}
 .marcas{background-color:var(--creme);background-image:var(--tex)}
 
@@ -288,6 +294,51 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:60px 0 40px;text-
 .pasta:nth-child(3n+2){--tl:28%}
 .pasta:nth-child(3n){--tl:56%}
 .pasta .tab{left:calc(var(--tl,0) + 18px);top:-23px}
+/* abas das outras pastas da fileira, atrás: a seguinte no meio, a outra embaixo */
+.pastas{isolation:isolate}
+.aba{position:absolute;z-index:-1;left:var(--x);width:44%;border-radius:8px 0 0 0;pointer-events:none;
+  background-color:var(--c2);background-image:var(--tex),var(--tex2),linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.2));
+  clip-path:polygon(0 0,88% 0,100% 100%,0 100%)}
+.aba.mid,.aba.low{top:-30px;height:31px}
+.aba.low{z-index:-2}
+@media(max-width:1000px){.aba{display:none}}
+.servicos .cabeca p.sub{font-family:var(--mono);font-size:13px;letter-spacing:.02em;line-height:1.6;color:var(--terra)}
+.pasta-lnk{position:absolute;inset:0;z-index:3;border-radius:inherit}
+.pasta-lnk:focus-visible{outline:2px solid var(--amarelo);outline-offset:3px}
+/* tabelas de valores: uma ficha por serviço, unitários de um lado e pacotes destacados do outro */
+.val-topo{margin:84px 0 30px}
+.val-topo .mini{color:var(--bordo);margin-bottom:10px}
+.val-topo h3{font-size:clamp(2rem,3.6vw,3.2rem);line-height:1}
+.val-topo h3 em{color:var(--bordo)}
+.vals{display:grid;grid-template-columns:1fr;gap:24px}
+.val{position:relative;background-color:#FFFCF2;background-image:linear-gradient(rgba(255,253,246,.62),rgba(255,253,246,.62)),url(img/textura-papel.jpg);background-size:auto,520px auto;background-blend-mode:normal,multiply;padding:28px 34px 30px;box-shadow:0 14px 26px -12px rgba(35,24,21,.45);border-top:6px solid var(--c);scroll-margin-top:96px}
+.val-cab{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin-bottom:20px}
+.val-n{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--terra)}
+.val h3{font-family:var(--serif);font-weight:400;font-size:2.2rem;line-height:1;text-transform:uppercase;margin:0;letter-spacing:-.03em}
+.val-sub{font-size:12px;color:var(--bordo);margin:0}
+.val ul{list-style:none;margin:0;padding:0}
+.val li{padding:10px 0;border-top:1px dotted rgba(35,24,21,.3)}
+.val .v-linha{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.val .v-linha b{font-weight:500;font-size:12.5px}
+.val .v-linha em{font-family:var(--serif);font-style:italic;font-size:1.45rem;line-height:1;color:var(--bordo);white-space:nowrap;letter-spacing:-.03em}
+.val li p{font-size:11.5px;line-height:1.55;color:var(--terra);margin-top:4px}
+.val h4{font:400 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;margin:0 0 6px;color:var(--bordo)}
+.val-corpo{display:grid;gap:34px;align-items:start}
+.val-corpo.dois{grid-template-columns:1fr 1fr}
+.val-corpo.um ul{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+.val-col.pac{background:#4D0E12;color:#FBF7E6;padding:20px 24px 12px;box-shadow:0 12px 20px -10px rgba(35,24,21,.55)}
+.val-col.pac h4{color:#F5EFC6}
+.val-col.pac li{border-top-color:rgba(245,239,198,.28)}
+.val-col.pac .v-linha em{color:#F5EFC6}
+.val-col.pac li p{color:rgba(251,247,230,.82)}
+.val-extra{margin-top:26px}
+.val-extra ul{display:grid;grid-template-columns:repeat(3,1fr);column-gap:30px}
+.val-extra li b{font-weight:500;font-size:12.5px;display:block}
+.val-cond{grid-column:auto}
+.val-cond ul{display:grid;grid-template-columns:repeat(2,1fr);column-gap:44px}
+.nota-serv{margin-top:30px;max-width:none}
+.nota-serv+.btn{margin-top:20px}
+@media(max-width:1000px){.val-corpo.dois,.val-corpo.um ul,.val-extra ul,.val-cond ul{grid-template-columns:1fr}.val{padding:24px 20px}}
 
 /* "olá, eu sou a": acima do K, no canto esquerdo do nome */
 @media(min-width:1001px){.hero .oi{top:calc(16vh - 4.6rem);left:19%;right:auto;text-align:left;font-size:clamp(2.2rem,3.4vw,3.4rem)}}
@@ -354,7 +405,7 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:60px 0 40px;text-
 .fita-adesiva{z-index:6}
 
 /* Instrument Serif com letras mais juntas */
-.cap,.logo,.nums strong,.dest-num,.dest h3,.trab b,.pasta h3,.pasta .preco,.comb h3,.caso b,.caso h3,.canal b,.ok h3,.metrica strong,.filtros button{letter-spacing:-.03em}
+.cap,.logo,.nums strong,.dest-num,.dest h3,.trab b,.pasta h3,.pasta .preco,.comb h3,.canal b,.ok h3,.metrica strong,.filtros button{letter-spacing:-.03em}
 
 /* tablet e celular */
 @media (max-width:1000px){
@@ -373,13 +424,17 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:60px 0 40px;text-
   .hero-dir{text-align:left;margin-top:24px;display:flex;flex-wrap:wrap;gap:6px 26px}
   .hero-dir .nota{width:100%}
   .seta{display:none}
-  .sobre-grid,.contato-grid,.arq{grid-template-columns:1fr}
+  .sobre-grid,.arq{grid-template-columns:1fr}
   .colagem{max-width:520px;margin:0 auto}
-  .dest-grid,.pastas,.casos{grid-template-columns:1fr}
+  .dest-grid,.pastas{grid-template-columns:1fr}
   .dest:nth-child(n){transform:none}
   .dest-grid{max-width:420px;margin:0 auto}
   .metricas{grid-template-columns:repeat(2,1fr)}
-  .deps{grid-template-columns:1fr}
+  .num-cab{display:block}
+  .num-cab>p{margin-top:14px}
+  .num-meio{grid-template-columns:1fr;gap:36px}
+  .metrica:nth-child(2){border-right:0}
+  .metrica:nth-child(-n+2){border-bottom:1px solid rgba(245,239,198,.25)}
   .filtros{flex-direction:row;flex-wrap:wrap;gap:8px}
   .filtros button{width:auto;border:1px solid rgba(35,24,21,.3);padding:7px 14px;font-size:1.15rem;border-radius:999px}
   .filtros button[aria-pressed="true"]{background:var(--bordo);color:var(--creme);border-color:var(--bordo)}
@@ -390,7 +445,10 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:60px 0 40px;text-
   .galeria{grid-template-columns:repeat(2,1fr);gap:10px}
   .trab b{font-size:1.5rem}
   .sobre,.destaques,.trabalhos,.servicos,.contato{padding-top:80px;padding-bottom:80px}
-  .reviews{padding:100px 0 80px}
+  .numeros{padding:72px 0}
+  .contato-card{grid-template-columns:1fr}
+  .contato-foto{min-height:380px}
+  .contato-txt{padding:36px 24px}
 }
 </style>
 </head>
@@ -501,7 +559,7 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:60px 0 40px;text-
 <section class="podcast" id="podcast">
   <div class="wrap pod">
     <div class="pod-esq rev">
-      <img src="img/podcast-logo-creme.webp" width="560" height="331" loading="lazy" alt="Logotipo do podcast Karmelizando">
+      <img src="img/podcast-logo.webp" width="700" height="414" loading="lazy" alt="Logotipo do podcast Karmelizando">
       <h2 class="cap">Eu apresento o <em>Karmelizando</em></h2>
       <p>Podcast gravado em estúdio, com convidados e conversa solta. Aqui ficam os episódios completos e os cortes que mais circulam.</p>
       <a class="btn btn-amarelo" href="https://www.instagram.com/karmelizando/" target="_blank" rel="noopener">Seguir no Instagram</a>
@@ -524,59 +582,62 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:60px 0 40px;text-
       <p class="sub">Valores base de 2027, ajustados ao escopo de cada projeto.</p>
     </div>
     <div class="pastas" id="servGrid"></div>
-    <p class="nota-serv">Direitos de uso para anúncios, urgência e exclusividade têm condições à parte. Peça a tabela completa.</p>
+    <div class="val-topo rev">
+      <p class="mini">Valores detalhados</p>
+      <h3 class="cap">Cada serviço, com o <em>seu valor</em></h3>
+    </div>
+    <div class="vals" id="valGrid"></div>
+    <p class="nota-serv">Valores base, sujeitos a ajuste conforme escopo, exclusividade, deslocamento e volume de entregas. Atendo São Paulo e todo o Brasil.</p>
+    <a class="btn btn-bordo" href="#contato">Pedir um orçamento</a>
   </div>
 </section>
 
 <!-- 6. NÚMEROS E DEPOIMENTOS -->
 <section class="numeros" id="numeros">
   <div class="wrap">
-    <div class="cabeca rev">
-      <p class="mini">Prova social</p>
-      <h2 class="cap">Números e <em>depoimentos</em></h2>
+    <div class="num-cab rev">
+      <div><p class="mini">Prova social</p><h2 class="cap">Números e <em>depoimentos</em></h2></div>
+      <p id="notaTopo"></p>
     </div>
     <div class="metricas rev" id="metricas"></div>
-    <p class="nota-m" id="notaMetricas"></p>
-    <p class="sub">Resultados de campanha</p>
-    <div class="casos rev" id="casos"></div>
-  </div>
-  <div class="reviews">
-    <svg class="onda" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V34C180 0 360 0 540 28s360 44 540 20 270-34 360-24V70Z" fill="#4D0E12"/></svg>
-    <div class="wrap">
-      <div class="titulo rev"><span class="mao">quem já trabalhou comigo</span><span class="cap">Depoimentos</span></div>
-      <div class="deps rev" id="deps"></div>
+    <div class="num-meio rev">
+      <div class="pub"><h3>Quem me acompanha</h3>
+        <div class="pub-l"><strong>66,9%</strong><div><i style="width:66.9%"></i></div></div><small>são mulheres</small>
+        <div class="pub-l"><strong>63,8%</strong><div><i style="width:63.8%"></i></div></div><small>têm de 25 a 44 anos</small>
+      </div>
+      <div class="dep-pal"><blockquote id="depTxt"></blockquote><cite id="depNome"></cite><div class="pontos" id="depPontos"></div></div>
     </div>
   </div>
 </section>
 
-<!-- 7. BORA CRIAR JUNTOS -->
+<!-- 7. VAMOS CRIAR JUNTOS -->
 <section class="contato" id="contato">
-  <div class="wrap contato-grid">
-    <div class="rev">
-      <p class="mini">Vamos conversar</p>
-      <h2 class="cap">Bora criar <em>juntos</em></h2>
-      <p class="lead">Conte um pouco do seu produto e eu respondo com uma proposta.</p>
-      <form id="formContato" novalidate>
-        <div><label for="cNome">Nome</label><input id="cNome" name="nome" type="text" autocomplete="name" required></div>
-        <div><label for="cEmail">E-mail</label><input id="cEmail" name="email" type="email" autocomplete="email" required></div>
-        <div><label for="cMsg">Mensagem</label><textarea id="cMsg" name="mensagem" required></textarea></div>
-        <div><button class="btn btn-taupe" type="submit">Enviar mensagem</button></div>
-      </form>
-      <div class="ok" id="okContato" role="status" tabindex="-1">
-        <h3>Mensagem enviada!</h3>
-        <p>Obrigada pelo contato. Eu respondo em breve.</p>
-      </div>
-    </div>
-    <div class="rev">
-      <div class="canais">
-        <a class="canal" id="lkWhats" href="#" target="_blank" rel="noopener"><b>WhatsApp</b><span id="txWhats"></span></a>
-        <a class="canal" id="lkMail" href="#"><b>E-mail</b><span id="txMail"></span></a>
-        <a class="canal" id="lkInsta" href="#" target="_blank" rel="noopener"><b>Instagram</b><span id="txInsta"></span></a>
-      </div>
-      <figure class="pola-c">
+  <div class="wrap">
+    <div class="contato-card rev">
+      <div class="contato-foto">
         <img src="img/contato.jpg" width="750" height="1000" loading="lazy" alt="Karmel deitada em um sofá marrom, de vestido bordô, vista de cima">
-        <figcaption class="leg">vamos criar?</figcaption>
-      </figure>
+        <b>vamos criar?</b>
+      </div>
+      <div class="contato-txt">
+        <p class="mini">Vamos conversar</p>
+        <h2 class="cap">Vamos criar <em>juntos</em></h2>
+        <p class="lead">Conte um pouco do seu produto e eu respondo com uma proposta.</p>
+        <form id="formContato" novalidate>
+          <div><label for="cNome">Nome</label><input id="cNome" name="nome" type="text" autocomplete="name" required></div>
+          <div><label for="cEmail">E-mail</label><input id="cEmail" name="email" type="email" autocomplete="email" required></div>
+          <div><label for="cMsg">Mensagem</label><textarea id="cMsg" name="mensagem" required></textarea></div>
+          <div><button class="btn btn-bordo" type="submit">Enviar mensagem</button></div>
+        </form>
+        <div class="ok" id="okContato" role="status" tabindex="-1">
+          <h3>Mensagem enviada!</h3>
+          <p>Obrigada pelo contato. Eu respondo em breve.</p>
+        </div>
+        <div class="canais">
+          <a class="canal" id="lkWhats" href="#" target="_blank" rel="noopener"><b>WhatsApp</b><span id="txWhats"></span></a>
+          <a class="canal" id="lkMail" href="#"><b>E-mail</b><span id="txMail"></span></a>
+          <a class="canal" id="lkInsta" href="#" target="_blank" rel="noopener"><b>Instagram</b><span id="txInsta"></span></a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -748,13 +809,70 @@ const TRABALHOS = TRAB_TODOS.filter(t => t[0] !== "Karmelizando");
 const PODCAST = TRAB_TODOS.filter(t => t[0] === "Karmelizando");
 
 /* SERVIÇOS (valores base da Tabela de Valores 2027). Para esconder o preço, deixe preco: "" */
+/* SERVIÇOS: cada categoria vira uma pasta (visão geral) e uma tabela de valores (detalhe).
+   Fonte: "Tabela de Valores e Serviços 2027" do Drive. itens = [nome, valor, escopo] */
 const SERVICOS = [
-  { t: "Vídeo UGC",                d: "Vídeo de 30 a 60 segundos com captação natural, boa luz, edição dinâmica e legendas, para o perfil da sua marca.", preco: "a partir de R$ 700" },
-  { t: "Corte para anúncio",       d: "Vídeo com roteiro focado em retenção e chamada forte, pronto para tráfego pago e testes A/B.", preco: "a partir de R$ 900" },
-  { t: "Fotos do produto",         d: "Fotos editadas para e-commerce, vitrines digitais, lookbooks e criativos de anúncio.", preco: "5 fotos por R$ 500" },
-  { t: "Unboxing",                 d: "Abertura do produto com reação espontânea, mostrando embalagem, detalhes e primeiras impressões.", preco: "sob consulta" },
-  { t: "Publicação no meu perfil", d: "Reels, carrossel ou stories no perfil @karmelsza, com roteiro, gravação e edição.", preco: "Reels a partir de R$ 1.000" },
-  { t: "Pacote mensal",            d: "Entregas recorrentes de vídeos e fotos para manter a sua marca sempre presente, com condição especial.", preco: "sob consulta" }
+  { t: "Karmel influenciadora", sub: "Publicação nas redes da Karmel", preco: "a partir de R$ 600",
+    d: "Visibilidade, autoridade e conversão direta no meu perfil oficial.",
+    itens: [
+      ["Combo Stories (3 a 5 telas)", "R$ 600", "Sequência natural com apresentação do produto ou serviço, gancho e link clicável."],
+      ["Carrossel criativo (até 10 telas no feed)", "R$ 800", "Fotos editadas e/ou arte estratégica com copy persuasiva na legenda."],
+      ["Instagram Reels (até 60 a 90s)", "R$ 1.000", "Vídeo vertical roteirizado, gravado e editado para o feed da Karmel."],
+      ["Vídeo para TikTok (até 60 a 90s)", "R$ 900", "Formato dinâmico e nativo da plataforma, ou + R$ 400 como adaptação de um Reels já contratado."],
+      ["Combo Reels + Stories (3 a 5 telas)", "R$ 1.400", "Entrega integrada para maximizar alcance no feed e conversão imediata nos Stories.","p"],
+      ["Collab Reels + Stories + impulsionamento (30 dias)", "R$ 1.500", "Publicação em colaboração com o perfil da marca e autorização de mídia paga (whitelisting / partnership ads) por 30 dias.","p"],
+      ["Produção presencial / cobertura de evento", "R$ 2.000", "Inclui Reels collab, Stories, 30 dias de impulsionamento e presença e gravação no local. Deslocamento fora de SP capital cotado à parte.","p"]
+    ] },
+  { t: "UGC e ads", sub: "Conteúdo para os canais da marca", preco: "a partir de R$ 700",
+    d: "Conteúdo de uso exclusivo da marca, orgânico ou em anúncios, sem obrigação de postar no meu perfil.",
+    itens: [
+      ["Vídeo UGC orgânico (30 a 60s)", "R$ 700", "1 vídeo com captação natural, iluminação profissional, edição dinâmica e legendas. Ideal para Reels e TikTok da marca."],
+      ["Vídeo UGC para ads / performance", "R$ 900", "1 vídeo com roteiro focado em retenção, dor e solução e CTA forte para tráfego pago."],
+      ["Pacote performance", "R$ 1.800", "3 vídeos UGC ou 1 vídeo + 3 variações de gancho, otimizado para testes A/B em campanhas de tráfego pago.","p"]
+    ],
+    grupo: { titulo: "Direitos de uso de imagem para mídia paga", itens: [
+      ["30 dias", "Incluso nos pacotes marcados ou + R$ 300 por peça avulsa"],
+      ["90 dias", "+ R$ 600 por peça avulsa"],
+      ["12 meses / perpétuo", "Sob consulta prévia de escopo"]
+    ] } },
+  { t: "Fotos e produto", sub: "Ensaio de fotos e produção de produto ou moda", preco: "5 fotos por R$ 500",
+    d: "Fotos editadas para e-commerce, vitrines digitais, lookbooks e criativos de anúncio.",
+    itens: [
+      ["Pacote 5 fotos editadas", "R$ 500", "E-commerce, criativos de anúncio pontuais e vitrines digitais.","p"],
+      ["Pacote 10 fotos editadas", "R$ 850", "Catálogos sazonais, lookbooks e composições editoriais completas.","p"]
+    ] },
+  { t: "Karmel apresentadora", sub: "Podcast Karmelizando", preco: "a partir de R$ 500",
+    d: "Episódios de 1 hora, ao vivo no YouTube ou gravados em estúdio profissional, conduzidos por mim.",
+    itens: [
+      ["Participação / episódio completo (1h)", "R$ 2.500", "Episódio de 1 hora conduzido por Karmel, sessão de fotos profissionais no estúdio durante a gravação, 4 cortes verticais editados com legendas dinâmicas e publicação dos cortes no Instagram Reels, TikTok e YouTube Shorts da Karmel e do Karmelizando.","p"],
+      ["Pacote extra de cortes", "R$ 200", "Cada corte adicional selecionado e editado."],
+      ["Inserção publicitária (merchan)", "R$ 500", "Inserção de 30 a 60s no início ou no meio de um episódio já existente."]
+    ] },
+  { t: "Karmel YouTuber", sub: "Canal próprio no YouTube", preco: "a partir de R$ 700",
+    d: "Vídeos horizontais com profundidade de conteúdo e engajamento qualificado.",
+    itens: [
+      ["Vídeo longo dedicado (8 a 15 min)", "R$ 2.200", "Roteiro, gravação horizontal em alta definição, edição completa, thumbnail estratégica e link destacado na descrição."],
+      ["Inserção publicitária / publi integrada (60 a 90s)", "R$ 1.000", "Menção contextualizada ao tema do vídeo, com link na descrição e comentário fixado."],
+      ["YouTube Shorts (até 60s)", "R$ 700", "Vídeo vertical nativo, ou + R$ 300 como adaptação de um Reels ou TikTok contratado."]
+    ] },
+  { t: "Serviços adicionais", sub: "Somam ao projeto", rotulo: "Taxas e condições", preco: "taxas sob medida",
+    d: "Roteiro, material bruto, exclusividade e urgência, para ajustar a entrega à sua campanha.",
+    itens: [
+      ["Desenvolvimento de roteiro estratégico", "+ R$ 200 / vídeo", "Quando a marca envia só o briefing básico. Já incluso nos pacotes completos."],
+      ["Entrega de material bruto (raw footage)", "+ 40%", "Sobre o valor base da diária ou do vídeo. Arquivos brutos, sem edição."],
+      ["Exclusividade de categoria (30 dias)", "+ 25%", "Bloqueio de concorrentes diretos pelo período de 30 dias."],
+      ["Exclusividade de categoria (60 ou 90 dias)", "Sob consulta", "Análise de viabilidade comercial e de portfólio."],
+      ["Taxa de urgência (fast track)", "+ 30%", "Entrega garantida em até 48h úteis após receber o produto ou o briefing aprovado."]
+    ] }
+];
+/* Prazos, revisões e pagamento (mesma tabela do Drive) */
+const CONDICOES = [
+  ["Stories e fotos", "3 a 5 dias úteis após o briefing completo e o produto em mãos."],
+  ["Reels, TikTok, Shorts e vídeos UGC", "5 a 7 dias úteis após a aprovação final do roteiro e o envio do produto."],
+  ["Vídeos longos e cortes de podcast", "7 a 10 dias úteis após a gravação em estúdio ou set."],
+  ["Revisões", "Até 2 rodadas de ajustes finos por entrega. A partir da 3ª, R$ 150 por rodada. Nova captação por mudança de roteiro já validado exige novo orçamento."],
+  ["Pagamento", "50% no agendamento, como sinal para reservar a data, e 50% na aprovação do material final, antes da postagem oficial."],
+  ["Roteiro", "O roteiro ou alinhamento criativo é aprovado pela marca antes da gravação, para dar precisão e evitar refações."]
 ];
 /* Cores das pastas, na ordem: [fundo, texto] */
 const CORES_PASTA = [["#3b2a25","#F5EFC6"],["#9a8270","#FBF7E6"],["#E9E1D1","#4D0E12"],["#D4A59D","#4D0E12"],["#4A2E27","#F5EFC6"],["#6B2421","#F5EFC6"]];
@@ -766,21 +884,14 @@ const METRICAS = [
   { v: 175934, rot: "alcance do melhor anúncio" },
   { pre: "+", v: 83.3, dec: 1, suf: "%", rot: "views sobre o mês anterior" }
 ];
-const NOTA_METRICAS = "Meu público: 66,9% mulheres, e 63,8% entre 25 e 44 anos.";
+const NOTA_METRICAS = "Dados do painel profissional do Instagram, de 17 de dezembro de 2026. Somas e percentuais calculados por IA a partir desses dados (63,8% = 36,3% de 25 a 34 anos + 27,5% de 35 a 44).";
 
-/* TRÊS RESULTADOS DE CAMPANHA (TROCAR pelos reais) */
-const CASOS = [
-  { n: "+00%", t: "Cliente 01, nome da campanha", d: "Descreva em uma linha o resultado." },
-  { n: "+00%", t: "Cliente 02, nome da campanha", d: "Descreva em uma linha o resultado." },
-  { n: "+00%", t: "Cliente 03, nome da campanha", d: "Descreva em uma linha o resultado." }
-];
-
-/* QUATRO DEPOIMENTOS (TROCAR pelos reais) */
+/* QUATRO DEPOIMENTOS (mensagens reais de clientes, dos prints do Drive de 18 dez 2026) */
 const DEPOIMENTOS = [
-  { txt: "Escreva aqui o depoimento real do cliente.", nome: "Cliente 01", emp: "Empresa 01" },
-  { txt: "Escreva aqui o depoimento real do cliente.", nome: "Cliente 02", emp: "Empresa 02" },
-  { txt: "Escreva aqui o depoimento real do cliente.", nome: "Cliente 03", emp: "Empresa 03" },
-  { txt: "Escreva aqui o depoimento real do cliente.", nome: "Cliente 04", emp: "Empresa 04" }
+  { txt: "O seu vídeo se destacou muito nos anúncios! E você já está cotada para a campanha de Black Friday.", quem: "dna 360" },
+  { txt: "O vídeo ficou incrível, Ka! Encaminhei pra equipe, muito obrigada!", quem: "dna 360" },
+  { txt: "Achei inteligente esse formato que você manda os stories, num arquivo só todas as telas. Primeira vez que recebo assim.", quem: "Cliente de Stories" },
+  { txt: "O Yuri amou o vlog que você postou de bastidor! Você toparia mandar a collab pra Gummy também?", quem: "Marca parceira" }
 ];
 
 /* ================================================================
@@ -865,18 +976,37 @@ $("#podCortes").innerHTML = PODCAST.filter(t => t[4] !== "l").map(t => `
     <img src="img/capas/${t[3]}.jpg" alt="" loading="lazy" width="360" height="450"><span>${t[1]}</span>
   </a>`).join("");
 
-/* serviços */
+/* serviços: pastas (visão geral) e tabelas de valores (detalhe) */
+const POS_ABA = ["0%","28%","56%"];
 $("#servGrid").innerHTML = SERVICOS.map((s,i) => {
   const c = CORES_PASTA[i % CORES_PASTA.length];
-  return `<article class="pasta" style="--c:${c[0]};--t:${c[1]}"><span class="tab">Nº ${pad(i+1)}</span><h3>${s.t}</h3><p>${s.d}</p>${s.preco ? `<p class="preco">${s.preco}</p>` : ""}</article>`;
+  const col = i % 3, base = i - col;
+  const aba = (k, nivel) => { const j = base + (col + k) % 3; return j < SERVICOS.length ? `<i class="aba ${nivel}" aria-hidden="true" style="--c2:${CORES_PASTA[j % CORES_PASTA.length][0]};--x:${POS_ABA[(col + k) % 3]}"></i>` : ""; };
+  return `<article class="pasta" style="--c:${c[0]};--t:${c[1]}">${aba(1,"mid")}${aba(2,"low")}<span class="tab">Nº ${pad(i+1)}</span><h3>${s.t}</h3><p>${s.d}</p><p class="preco">${s.preco}</p><a class="pasta-lnk" href="#serv-${i+1}" aria-label="Ver valores de ${s.t}"></a></article>`;
 }).join("");
+$("#valGrid").innerHTML = SERVICOS.map((s,i) => {
+  const c = CORES_PASTA[i % CORES_PASTA.length];
+  const item = x => `<li><div class="v-linha"><b>${x[0]}</b><em>${x[1]}</em></div>${x[2] ? `<p>${x[2]}</p>` : ""}</li>`;
+  const uni = s.itens.filter(x => x[3] !== "p"), pac = s.itens.filter(x => x[3] === "p");
+  const col = (rot, arr, cls) => arr.length ? `<div class="val-col ${cls}"><h4>${rot}</h4><ul>${arr.map(item).join("")}</ul></div>` : "";
+  const corpo = `<div class="val-corpo ${uni.length && pac.length ? "dois" : "um"}">${col(s.rotulo || "Unitários", uni, "uni")}${col("Pacotes", pac, "pac")}</div>`;
+  const grupo = s.grupo ? `<div class="val-extra"><h4>${s.grupo.titulo}</h4><ul>${s.grupo.itens.map(x => `<li><b>${x[0]}</b><p>${x[1]}</p></li>`).join("")}</ul></div>` : "";
+  return `<article class="val" id="serv-${i+1}" style="--c:${c[0]}"><div class="val-cab"><span class="val-n">Nº ${pad(i+1)}</span><h3>${s.t}</h3><p class="val-sub">${s.sub}</p></div>${corpo}${grupo}</article>`;
+}).join("") + `<article class="val val-cond" id="condicoes" style="--c:#6B2421"><span class="val-n">Combinados</span><h3>Prazos, revisões e pagamento</h3><ul>${CONDICOES.map(x => `<li><div class="v-linha"><b>${x[0]}</b></div><p>${x[1]}</p></li>`).join("")}</ul></article>`;
 
 /* números */
 $("#metricas").innerHTML = METRICAS.map(m => `<div class="metrica">${numHtml(m)}<span>${m.rot}</span></div>`).join("");
-$("#notaMetricas").textContent = NOTA_METRICAS;
-$("#casos").innerHTML = CASOS.map(c => `<article class="caso"><b>${c.n}</b><h3>${c.t}</h3><p>${c.d}</p></article>`).join("");
-$("#deps").innerHTML = DEPOIMENTOS.map(d =>
-  `<blockquote class="dep"><div class="estrelas" aria-label="5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>${d.txt}</p><cite>${d.nome}, ${d.emp}</cite></blockquote>`).join("");
+$("#notaTopo").textContent = NOTA_METRICAS;
+let depI = 0, depT;
+function mostraDep(i){
+  depI = i; const d = DEPOIMENTOS[i];
+  $("#depTxt").textContent = "\u201C" + d.txt + "\u201D"; $("#depNome").textContent = d.quem;
+  document.querySelectorAll("#depPontos button").forEach((b, k) => b.setAttribute("aria-current", k === i ? "true" : "false"));
+}
+$("#depPontos").innerHTML = DEPOIMENTOS.map((d, i) => `<button type="button" aria-label="Depoimento ${i+1}"></button>`).join("");
+document.querySelectorAll("#depPontos button").forEach((b, i) => b.addEventListener("click", () => { clearInterval(depT); mostraDep(i); }));
+mostraDep(0);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) depT = setInterval(() => mostraDep((depI + 1) % DEPOIMENTOS.length), 7000);
 
 /* menu: fica sólido ao rolar; no celular vira hambúrguer */
 const topo = $("#topo"), burger = $("#burger"), menu = $("#menu");
