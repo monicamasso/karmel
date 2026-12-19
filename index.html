@@ -58,7 +58,7 @@ nav .btn{padding:11px 18px;color:var(--creme)}
 /* capa */
 .hero{background:#d8d0c6;min-height:100vh;overflow:hidden}
 .hero-in{position:relative;max-width:1380px;margin:0 auto;min-height:100vh}
-.hero .oi{position:absolute;top:9vh;left:0;right:0;text-align:center;z-index:3;font-size:clamp(2.4rem,4.4vw,3.8rem);color:var(--bordo)}
+.hero .oi{position:absolute;top:9vh;left:0;right:0;text-align:center;z-index:3;font-family:var(--serif);font-style:italic;letter-spacing:-.02em;font-size:clamp(2.4rem,4.4vw,3.8rem);color:var(--bordo)}
 .hero h1{position:absolute;top:16vh;left:0;right:0;text-align:center;z-index:1;font-size:clamp(5rem,23vw,21rem);color:var(--bordo);line-height:.82}
 .hero-foto{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:88vh;aspect-ratio:3/4;z-index:2;
   filter:drop-shadow(0 18px 28px rgba(77,14,18,.28))}
@@ -80,7 +80,17 @@ nav .btn{padding:11px 18px;color:var(--creme)}
 .marcas li:nth-child(4n+1){font-family:var(--bebas);letter-spacing:.04em;font-size:clamp(1.05rem,1.75vw,1.55rem)}
 .marcas li:nth-child(4n+2){font-family:var(--serif)}
 .marcas li:nth-child(4n+3){font-family:var(--mono);font-weight:500;font-size:clamp(.78rem,1.2vw,1.1rem);letter-spacing:.06em;text-transform:uppercase}
-@media(max-width:1000px){.marcas ul{justify-content:flex-start;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;width:100%}.marcas ul::-webkit-scrollbar{display:none}.marcas li{font-size:1.25rem}.marcas li:nth-child(4n+3){font-size:.95rem}}
+.marcas li.dup{display:none}
+@media(max-width:1000px){
+  .marcas .wrap{display:block;overflow:hidden;padding-bottom:20px}
+  .marcas .mini{display:block;margin-bottom:12px}
+  .marcas ul{justify-content:flex-start;gap:0;width:max-content;animation:marcasCorre 42s linear infinite}
+  .marcas li{font-size:1.25rem;margin-right:30px}
+  .marcas li.dup{display:block}
+  .marcas li:nth-child(4n+3){font-size:.95rem}
+}
+@keyframes marcasCorre{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marcas ul{animation:none}.marcas .wrap{overflow-x:auto}.marcas li.dup{display:none}}
 .marcas li:nth-child(4n){font-family:var(--serif);font-style:italic}
 
 /* sobre */
@@ -165,6 +175,7 @@ nav .btn{padding:11px 18px;color:var(--creme)}
 .pod-ep small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8E1F4F}
 .pod-ep h3{font:400 1.7rem/1.05 var(--serif);text-transform:uppercase;letter-spacing:-.03em}
 .pod-ep i{font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #8E1F4F;color:#8E1F4F}
+.pod-cl-eps{display:none}
 .pod-cl{margin:34px 0 12px;font:400 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#8E1F4F}
 .pod-cortes{display:flex;gap:10px}
 .pod-corte{position:relative;flex:1;aspect-ratio:9/14;overflow:hidden;background:#000;transition:transform .25s}
@@ -174,7 +185,23 @@ nav .btn{padding:11px 18px;color:var(--creme)}
 .pod-play::after{content:"";position:absolute;top:50%;left:50%;margin:-7px 0 0 -4px;border-left:11px solid #8E1F4F;border-top:7px solid transparent;border-bottom:7px solid transparent}
 .pod-corte .pod-play{width:34px;height:34px;margin:-17px 0 0 -17px}
 .pod-corte .pod-play::after{margin:-6px 0 0 -3px;border-left-width:9px;border-top-width:6px;border-bottom-width:6px}
-@media(max-width:1000px){.podcast{grid-template-columns:1fr}.pod-esq{padding:72px 28px}.pod-dir{padding:56px 28px}.pod-ep{grid-template-columns:44px 1fr}.pod-ep .pod-thumb{grid-column:2}.pod-ep i{display:none}.pod-cortes{display:grid;grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1000px){
+  .podcast{grid-template-columns:minmax(0,1fr)}
+  .pod-esq{padding:56px 24px 40px;align-items:center;text-align:center}
+  .pod-esq img{margin:0 auto 14px}
+  .pod-esq p{margin:0 auto 24px}
+  .pod-esq .btn{align-self:center}
+  .pod-dir{padding:30px 0 40px}
+  .pod-cl,.pod-cl-eps{display:block;margin:0 24px 12px}
+  .pod-cl{margin-top:26px}
+  .pod-eps,.pod-cortes{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:24px;padding:0 24px;border:0;scrollbar-width:none}
+  .pod-eps::-webkit-scrollbar,.pod-cortes::-webkit-scrollbar{display:none}
+  .pod-ep{display:block;flex:none;width:280px;padding:0;border:0;scroll-snap-align:start}
+  .pod-ep>b,.pod-ep>i{display:none}
+  .pod-ep>div{margin-top:10px}
+  .pod-ep h3{font-size:1.4rem}
+  .pod-corte{flex:none;width:122px;scroll-snap-align:start}
+}
 
 /* serviços */
 .servicos{background:#e6ded0;padding:110px 0 120px}
@@ -297,7 +324,7 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:46px 0}
   clip-path:polygon(0 0,88% 0,100% 100%,0 100%)}
 .aba.mid,.aba.low{top:-30px;height:31px}
 .aba.low{z-index:-2}
-@media(max-width:1000px){.aba{display:none}}
+
 .servicos .cabeca p.sub{font-family:var(--mono);font-size:13px;letter-spacing:.02em;line-height:1.6;color:var(--terra)}
 .pasta-lnk{position:absolute;inset:0;z-index:3;border-radius:inherit}
 .pasta-lnk:focus-visible{outline:2px solid var(--amarelo);outline-offset:3px}
@@ -412,13 +439,20 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:46px 0}
   nav a{display:block;padding:14px 0;width:100%;border-bottom:1px solid rgba(35,24,21,.1)}
   nav .btn{margin-top:14px;width:auto;border-bottom:none}
   .hero,.hero-in{min-height:auto}
-  .hero-in{display:flex;flex-direction:column;padding:96px 24px 40px}
-  .hero .oi,.hero h1,.hero-foto,.hero-esq,.hero-dir{position:static;transform:none}
-  .hero h1{font-size:clamp(4.6rem,26vw,10rem);margin-top:-4px}
-  .hero-foto{height:auto;width:min(86%,420px);margin:-8px auto 0}
-  .hero-esq{width:100%;margin-top:6px}
-  .hero-dir{text-align:left;margin-top:24px;display:flex;flex-wrap:wrap;gap:6px 26px}
-  .hero-dir .nota{width:100%}
+  .hero-in{display:flex;flex-direction:column;padding:88px 24px 36px}
+  .hero .oi,.hero h1,.hero-foto,.hero-esq,.hero-dir{position:relative;transform:none;top:auto;left:auto;right:auto;bottom:auto}
+  .hero .oi{text-align:center;font-size:2.3rem;line-height:1.1}
+  .hero h1{font-size:clamp(4.6rem,26vw,10rem);margin-top:-2px;z-index:1}
+  .hero-foto{height:auto;width:min(86%,420px);margin:-34px auto -44px;z-index:2}
+  .hero-foto img{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+  .hero-esq{width:100%;margin-top:0;text-align:center;z-index:3}
+  .hero-esq .botoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 26px}
+  .hero-esq .botoes .btn{padding:14px 8px;text-align:center;font-size:10.5px;letter-spacing:.08em}
+  .hero-dir{width:100%;text-align:center;margin-top:0}
+  .hero-dir .nums{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(107,36,33,.35);padding-top:18px}
+  .hero-dir .nums div{margin:0}
+  .hero-dir .nums div:first-child{border-right:1px solid rgba(107,36,33,.35)}
+  .hero-dir .nums strong{font-size:2.5rem}
   .seta{display:none}
   .sobre-grid,.arq{grid-template-columns:1fr}
   .colagem{max-width:520px;margin:0 auto}
@@ -474,7 +508,7 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:46px 0}
 <!-- 1. CAPA -->
 <section class="hero" id="capa">
   <div class="hero-in">
-    <p class="oi mao" aria-hidden="true">portfólio</p>
+    <p class="oi" aria-hidden="true">portfólio</p>
     <h1 class="cap">Karmel</h1>
     <div class="hero-foto">
       <!-- TROCAR A FOTO: substitua img/hero.jpg por outra foto vertical 3:4 (mantenha o nome ou mude o src). -->
@@ -560,6 +594,7 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:46px 0}
     <a class="btn btn-amarelo" href="https://www.instagram.com/karmelizando/" target="_blank" rel="noopener">Seguir no Instagram</a>
   </div>
   <div class="pod-dir rev">
+    <p class="pod-cl pod-cl-eps">Episódios completos</p>
     <div class="pod-eps" id="podEps"></div>
     <p class="pod-cl">Cortes</p>
     <div class="pod-cortes" id="podCortes"></div>
@@ -893,7 +928,7 @@ $("#ano").textContent = new Date().getFullYear();
 
 /* capa */
 $("#numsCapa").innerHTML = NUMS_CAPA.map(n => `<div>${numHtml(n)}<span>${n.rot}</span></div>`).join("");
-$("#faixaMarcas").innerHTML = MARCAS.map(m => `<li>${m}</li>`).join("");
+$("#faixaMarcas").innerHTML = MARCAS.map(m => `<li>${m}</li>`).join("") + MARCAS.map(m => `<li class="dup" aria-hidden="true">${m}</li>`).join("");
 
 /* destaques */
 $("#destGrid").innerHTML = DESTAQUES.map(d => {
