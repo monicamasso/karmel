@@ -148,26 +148,33 @@ nav .btn{padding:11px 18px;color:var(--creme)}
 .trab b{margin-top:auto;margin-bottom:8px;font-size:1.55rem;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .trab small{text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .mais{text-align:center;margin-top:30px}
-/* podcast */
-.podcast{background:linear-gradient(180deg,rgba(28,10,18,0) 0,rgba(28,10,18,0) 30%,rgba(28,10,18,.55) 70%,rgba(28,10,18,.96) 100%),url(img/podcast-fundo.webp) center/cover no-repeat,#CD3973;color:#FBF7E6;padding:96px 0 92px;position:relative}
-.pod{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:64px;align-items:center;position:relative}
-.pod-esq img{width:100%;height:auto;margin-bottom:22px}
-.pod-esq h2{font-size:clamp(2rem,3.2vw,3rem);line-height:1;margin-bottom:16px}
-.pod-esq h2 em{color:#FBF7E6}
-.pod-esq p{font-size:13px;color:rgba(251,247,230,.92);margin-bottom:24px;max-width:36ch}
-.pod-dir h3{font:400 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#FBF7E6;margin:0 0 12px}
-.pod-eps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px}
-.pod-cortes{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
-.pod-card{position:relative;display:block;overflow:hidden;background:#000;box-shadow:0 10px 22px rgba(0,0,0,.4);transition:transform .25s}
-.pod-card:hover{transform:translateY(-5px)}
-.pod-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.pod-card:hover img{transform:scale(1.06)}
-.pod-card.ep{aspect-ratio:16/9}.pod-card.corte{aspect-ratio:4/5}
-.pod-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.78))}
-.pod-card span{position:absolute;left:10px;bottom:8px;z-index:2;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+/* podcast: painel rosa à esquerda, lista clara à direita */
+.podcast{display:grid;grid-template-columns:.8fr 1.2fr;min-height:640px}
+.pod-esq{background:url(img/podcast-fundo.webp) center/cover no-repeat,#CD3973;color:#FBF7E6;padding:90px 50px 90px max(28px,calc((100vw - 1180px)/2 + 28px));display:flex;flex-direction:column;justify-content:center}
+.pod-esq h2{font-size:clamp(2rem,3.4vw,3rem);line-height:1;margin-bottom:6px}
+.pod-esq img{width:min(300px,100%);height:auto;margin:0 0 18px -6px}
+.pod-esq p{font-size:13px;color:rgba(251,247,230,.95);margin:0 0 26px;max-width:34ch}
+.pod-esq .btn{align-self:flex-start}
+.pod-dir{background:var(--creme);padding:80px max(28px,calc((100vw - 1180px)/2 + 28px)) 80px 56px}
+.pod-eps{border-top:2px solid var(--java)}
+.pod-ep{display:grid;grid-template-columns:60px 200px 1fr auto;gap:22px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(35,24,21,.25);text-decoration:none}
+.pod-ep b{font:400 2.6rem/1 var(--serif);color:#8E1F4F;letter-spacing:-.03em}
+.pod-thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#000}
+.pod-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pod-ep:hover .pod-thumb img{transform:scale(1.06)}
+.pod-ep small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8E1F4F}
+.pod-ep h3{font:400 1.7rem/1.05 var(--serif);text-transform:uppercase;letter-spacing:-.03em}
+.pod-ep i{font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #8E1F4F;color:#8E1F4F}
+.pod-cl{margin:34px 0 12px;font:400 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#8E1F4F}
+.pod-cortes{display:flex;gap:10px}
+.pod-corte{position:relative;flex:1;aspect-ratio:9/14;overflow:hidden;background:#000;transition:transform .25s}
+.pod-corte:hover{transform:translateY(-5px)}
+.pod-corte img{width:100%;height:100%;object-fit:cover}
 .pod-play{position:absolute;z-index:2;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(251,247,230,.92)}
-.pod-play::after{content:"";position:absolute;top:50%;left:50%;margin:-7px 0 0 -4px;border-left:11px solid var(--bordo);border-top:7px solid transparent;border-bottom:7px solid transparent}
-@media(max-width:1000px){.pod{grid-template-columns:1fr;gap:36px}.pod-esq{max-width:420px}.pod-eps{grid-template-columns:1fr}.pod-cortes{grid-template-columns:repeat(3,1fr)}}
+.pod-play::after{content:"";position:absolute;top:50%;left:50%;margin:-7px 0 0 -4px;border-left:11px solid #8E1F4F;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.pod-corte .pod-play{width:34px;height:34px;margin:-17px 0 0 -17px}
+.pod-corte .pod-play::after{margin:-6px 0 0 -3px;border-left-width:9px;border-top-width:6px;border-bottom-width:6px}
+@media(max-width:1000px){.podcast{grid-template-columns:1fr}.pod-esq{padding:72px 28px}.pod-dir{padding:56px 28px}.pod-ep{grid-template-columns:44px 1fr}.pod-ep .pod-thumb{grid-column:2}.pod-ep i{display:none}.pod-cortes{display:grid;grid-template-columns:repeat(4,1fr)}}
 
 /* serviços */
 .servicos{background:#e6ded0;padding:110px 0 120px}
@@ -372,7 +379,7 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:46px 0}
 /* destaques em paisagem: a seção cabe numa tela de 1080p, sem rolar para ver tudo */
 .destaques{padding:84px 0 76px}
 .destaques .cabeca{margin-bottom:18px;max-width:none}
-.destaques .cabeca p.sub{margin-top:6px;max-width:none;font-size:1.65rem}
+.destaques .cabeca p.sub{margin-top:6px;max-width:none;font-size:13px;line-height:1.6}
 .dest-grid{gap:30px;padding-top:26px}
 .dest{display:grid;grid-template-columns:36% 1fr;gap:16px;align-items:stretch;padding:12px 14px 12px 12px}
 .dest.sem-link{cursor:default}
@@ -557,19 +564,16 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:46px 0}
 
 <!-- 4B. PODCAST KARMELIZANDO -->
 <section class="podcast" id="podcast">
-  <div class="wrap pod">
-    <div class="pod-esq rev">
-      <img src="img/podcast-logo.webp" width="700" height="414" loading="lazy" alt="Logotipo do podcast Karmelizando">
-      <h2 class="cap">Eu apresento o <em>Karmelizando</em></h2>
-      <p>Podcast gravado em estúdio, com convidados e conversa solta. Aqui ficam os episódios completos e os cortes que mais circulam.</p>
-      <a class="btn btn-amarelo" href="https://www.instagram.com/karmelizando/" target="_blank" rel="noopener">Seguir no Instagram</a>
-    </div>
-    <div class="pod-dir rev">
-      <h3>Episódios completos</h3>
-      <div class="pod-eps" id="podEps"></div>
-      <h3>Cortes</h3>
-      <div class="pod-cortes" id="podCortes"></div>
-    </div>
+  <div class="pod-esq rev">
+    <h2 class="cap">Eu apresento o</h2>
+    <img src="img/podcast-logo.webp" width="700" height="414" loading="lazy" alt="Karmelizando">
+    <p>Podcast gravado em estúdio, com convidados e conversa solta. Aqui ficam os episódios completos e os cortes que mais circulam.</p>
+    <a class="btn btn-amarelo" href="https://www.instagram.com/karmelizando/" target="_blank" rel="noopener">Seguir no Instagram</a>
+  </div>
+  <div class="pod-dir rev">
+    <div class="pod-eps" id="podEps"></div>
+    <p class="pod-cl">Cortes</p>
+    <div class="pod-cortes" id="podCortes"></div>
   </div>
 </section>
 
@@ -620,7 +624,7 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:46px 0}
       </div>
       <div class="contato-txt">
         <p class="mini">Vamos conversar</p>
-        <h2 class="cap">Vamos criar <em>juntos</em></h2>
+        <h2 class="cap">Vamos criar <em>juntos?</em></h2>
         <p class="lead">Conte um pouco do seu produto e eu respondo com uma proposta.</p>
         <form id="formContato" novalidate>
           <div><label for="cNome">Nome</label><input id="cNome" name="nome" type="text" autocomplete="name" required></div>
@@ -967,13 +971,15 @@ $("#verMais").addEventListener("click", () => { limite += PAGINA; desenharGaleri
 desenharFiltros(); desenharGaleria();
 
 /* podcast: episódios (ao vivo, capa horizontal) e cortes (Shorts, capa vertical) */
-$("#podEps").innerHTML = PODCAST.filter(t => t[4] === "l").map(t => `
-  <a class="pod-card ep" href="${url(t)}" target="_blank" rel="noopener" aria-label="Karmelizando, ${t[1]}, abre o vídeo em outra aba">
-    <img src="img/capas/h-${t[3]}.jpg" alt="" loading="lazy" width="640" height="360"><i class="pod-play" aria-hidden="true"></i><span>${t[1]}</span>
+$("#podEps").innerHTML = PODCAST.filter(t => t[4] === "l").map((t, i) => `
+  <a class="pod-ep" href="${url(t)}" target="_blank" rel="noopener" aria-label="Karmelizando, ${t[1]}, abre o vídeo em outra aba">
+    <b>${pad(i+1)}</b>
+    <span class="pod-thumb"><img src="img/capas/h-${t[3]}.jpg" alt="" loading="lazy" width="640" height="360"><i class="pod-play" aria-hidden="true"></i></span>
+    <div><small>Episódio completo</small><h3>${t[1]}</h3></div><i>Assistir</i>
   </a>`).join("");
 $("#podCortes").innerHTML = PODCAST.filter(t => t[4] !== "l").map(t => `
-  <a class="pod-card corte" href="${url(t)}" target="_blank" rel="noopener" aria-label="Karmelizando, ${t[1]}, abre o vídeo em outra aba">
-    <img src="img/capas/${t[3]}.jpg" alt="" loading="lazy" width="360" height="450"><span>${t[1]}</span>
+  <a class="pod-corte" href="${url(t)}" target="_blank" rel="noopener" aria-label="Karmelizando, ${t[1]}, abre o vídeo em outra aba">
+    <img src="img/capas/${t[3]}.jpg" alt="" loading="lazy" width="360" height="450"><i class="pod-play" aria-hidden="true"></i>
   </a>`).join("");
 
 /* serviços: pastas (visão geral) e tabelas de valores (detalhe) */
