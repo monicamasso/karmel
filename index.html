@@ -305,25 +305,23 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:46px 0}
 
 /* serviços: pastas de arquivo realistas, com luz, sombra e papel */
 .servicos{background-color:#d6cfc4;background-image:var(--tex),var(--tex2),radial-gradient(ellipse 90% 70% at 50% 0%,#f4f1ec,rgba(244,241,236,0) 75%),linear-gradient(#e0dad0,#cbc2b5)}
-.pasta{border-radius:0 6px 8px 8px;padding:38px 26px 30px;margin-top:46px;transition:transform .3s;
-  background-image:var(--tex),var(--tex2),linear-gradient(165deg,rgba(255,255,255,.18),rgba(255,255,255,0) 38%,rgba(0,0,0,.22));
-  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -1px 0 rgba(0,0,0,.2) inset,0 2px 3px rgba(35,24,21,.25),0 20px 28px -10px rgba(35,24,21,.55),0 44px 54px -30px rgba(35,24,21,.4)}
+/* cada pasta: uma folha só, com a mesma aba curva e o mesmo papel das pastas de valores */
+.pastas{isolation:isolate;--abaE:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34C12 34 15 29 18 19C22 5 26 0 42 0H158C174 0 178 5 182 19C185 29 188 34 200 34Z'/%3E%3C/svg%3E");--abaM:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34C12 34 15 29 18 19C22 5 26 0 42 0H158C174 0 178 5 182 19C185 29 188 34 200 34Z'/%3E%3C/svg%3E");--abaD:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34C12 34 15 29 18 19C22 5 26 0 42 0H158C174 0 178 5 182 19C185 29 188 34 200 34Z'/%3E%3C/svg%3E")}
+.pasta,.pasta::before,.aba{background-image:url(img/textura-folha.jpg);background-size:340px;background-blend-mode:multiply}
+.pasta{border-radius:0;padding:38px 26px 30px;margin-top:46px;transition:transform .3s;box-shadow:none;background-color:var(--c);
+  filter:drop-shadow(0 2px 2px rgba(35,24,21,.3)) drop-shadow(0 16px 16px rgba(35,24,21,.4))}
 .pasta:hover{transform:translateY(-5px)}
-.pasta::before{top:-30px;left:var(--tl,0);width:44%;height:32px;border-radius:10px 0 0 0;
-  background-color:var(--c);background-image:var(--tex),var(--tex2),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0));
-  clip-path:polygon(0 0,88% 0,100% 100%,0 100%)}
-.pasta::after{content:"";position:absolute;left:0;right:0;top:0;height:20px;border-radius:0 6px 0 0;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,0));pointer-events:none}
-.pasta:nth-child(3n+1){--tl:0}
-.pasta:nth-child(3n+2){--tl:28%}
-.pasta:nth-child(3n){--tl:56%}
-.pasta .tab{left:calc(var(--tl,0) + 18px);top:-23px}
+.pasta::before,.aba{width:44%;height:34px;border-radius:0;clip-path:none;-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat}
+.pasta::before{top:-33px;left:var(--tl,0);background-color:var(--c)}
+.pasta:nth-child(3n+1){--tl:0;--mt:var(--abaE)}
+.pasta:nth-child(3n+2){--tl:28%;--mt:var(--abaM)}
+.pasta:nth-child(3n){--tl:56%;--mt:var(--abaD)}
+.pasta::before{--m:var(--mt)}
+.pasta .tab{left:calc(var(--tl,0) + 24px);top:-23px}
 /* abas das outras pastas da fileira, atrás: a seguinte no meio, a outra embaixo */
-.pastas{isolation:isolate}
-.aba{position:absolute;z-index:-1;left:var(--x);width:44%;border-radius:8px 0 0 0;pointer-events:none;
-  background-color:var(--c2);background-image:var(--tex),var(--tex2),linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.2));
-  clip-path:polygon(0 0,88% 0,100% 100%,0 100%)}
-.aba.mid,.aba.low{top:-30px;height:31px}
+.aba{position:absolute;z-index:-1;left:var(--x);top:-33px;pointer-events:none;background-color:var(--c2)}
 .aba.low{z-index:-2}
+.pasta .aba{height:33px}
 
 .servicos .cabeca p.sub{font-family:var(--mono);font-size:13px;letter-spacing:.02em;line-height:1.6;color:var(--terra)}
 .pasta-lnk{position:absolute;inset:0;z-index:3;border-radius:inherit}
@@ -480,6 +478,119 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:46px 0}
   .contato-foto{min-height:380px}
   .contato-txt{padding:36px 24px}
 }
+
+/* ===== capa: "Hi, I'm Karmel" sobre papel amassado ===== */
+.hero{background:var(--creme) url(img/textura-papel.jpg);background-size:900px 900px;background-blend-mode:multiply}
+.hero::before{content:none}
+.hero h1{top:12vh;font-size:clamp(3.4rem,11.6vw,11rem);white-space:nowrap;line-height:.9;letter-spacing:-.035em}
+.hero h1 em{text-transform:none;font-style:italic}
+.hero-foto{height:80vh;aspect-ratio:2460/2266}
+@media(max-width:1000px){
+  .hero h1{top:auto;font-size:clamp(4.6rem,25vw,10rem);white-space:normal;line-height:.84;margin:0}
+  .hero h1 span{display:block}
+  .hero-foto{width:125%;max-width:640px;height:auto;aspect-ratio:auto;align-self:flex-start;margin:-30px 0 -56px calc(50% - min(62.5%,320px) - 6%)}
+  .hero-foto img{height:auto;-webkit-mask-image:linear-gradient(180deg,#000 64%,transparent);mask-image:linear-gradient(180deg,#000 64%,transparent)}
+}
+
+/* ===== valores: pastas de arquivo em pé, com orelhas ===== */
+.fichario{display:flex;margin-top:80px;min-height:720px;scroll-margin-top:80px;position:relative;overflow:hidden;box-shadow:0 2px 4px rgba(35,24,21,.3),0 30px 40px -16px rgba(35,24,21,.6);isolation:isolate;--papel:url(img/textura-folha.jpg);--rim:26px;--orelha:46px;--curva:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 230' preserveAspectRatio='none'%3E%3Cpath d='M0 0C0 13 6 16 20 19C38 23 46 25 46 40V190C46 205 38 207 20 211C6 214 0 217 0 230Z'/%3E%3C/svg%3E")}
+.fc{position:relative;flex:1 1 0;min-width:0;color:var(--t);z-index:calc(20 - var(--i));transition:flex-grow .45s ease}
+section.fc{background-color:var(--c);background-image:var(--papel);background-size:340px;background-blend-mode:multiply}
+section.fc::before{content:"";position:absolute;inset:16px 0;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(0,0,0,0) 60%),var(--foto) calc(50% + var(--rim)) center/cover;box-shadow:inset 0 5px 10px -4px rgba(0,0,0,.55)}
+.fc-aba{position:absolute;inset:0;width:100%;border:0;background:none;padding:0;cursor:pointer;color:inherit;text-align:left}
+.fc-lombada{display:block;position:absolute;left:0;top:0;bottom:0;width:var(--rim);filter:drop-shadow(2px 0 2px rgba(0,0,0,.3)) drop-shadow(9px 2px 10px rgba(0,0,0,.45));transition:transform .25s}
+.fc-lombada::before,.fc-lombada>i{content:"";position:absolute;background-color:var(--c);background-image:var(--papel);background-size:340px;background-blend-mode:multiply}
+.fc-lombada::before{inset:0}
+.fc-lombada>i{left:calc(var(--rim) - 1px);width:var(--orelha);top:calc(20px + (var(--i) - 1) * 62px);height:260px;-webkit-mask:var(--curva) 0 0/100% 100% no-repeat;mask:var(--curva) 0 0/100% 100% no-repeat}
+.fc-lombada>span{position:absolute;left:calc(var(--rim) + var(--orelha) / 2 - 17px);top:calc(20px + (var(--i) - 1) * 62px + 53px);height:154px;width:24px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);background:#FBF7E6;color:#231815;font:400 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 0 1px rgba(35,24,21,.15),inset 0 1px 4px rgba(35,24,21,.18)}
+.fc-aba:focus-visible{outline:2px solid #F5EFC6;outline-offset:-3px}
+.fc-corpo{display:none}
+
+.fc-capa{flex:0 0 140px;background-color:var(--c);background-image:var(--papel);background-size:340px;background-blend-mode:multiply}
+.fc-capa .fc-lombada{left:100%;width:0;--i:0;filter:drop-shadow(7px 0 7px rgba(0,0,0,.45))}
+.fc-capa .fc-lombada{display:none}
+.fc-capa .fc-lombada::before{display:none}
+.fc-capa .fc-lombada>i{left:-1px;top:20px}
+.fc-capa .fc-lombada>span{left:6px;top:58px}
+.fc-capa h3{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.22em;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--serif);font-weight:400;font-size:3.3rem;line-height:1;letter-spacing:-.035em;white-space:nowrap}
+.fc-capa h3 span{text-transform:uppercase}
+
+/* pasta aberta: uma folha que é puxada da direita para a esquerda */
+.gaveta{position:absolute;top:0;left:140px;right:0;min-height:100%;z-index:40;display:flex;align-items:stretch;color:var(--t);background-color:var(--c);background-image:var(--papel);background-size:340px;background-blend-mode:multiply;box-shadow:-18px 0 30px -6px rgba(0,0,0,.55)}
+.gv-aba{flex:0 0 74px;border:0;border-right:1px solid rgba(0,0,0,.25);background:none;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:18px;padding:20px 0}
+.gv-aba span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font:400 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.gv-aba .gv-nome{background:#FBF7E6;color:#231815;padding:16px 6px;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.gv-aba:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+.gv-corpo{flex:1;min-width:0;padding:16px 16px 16px 16px}
+.gaveta .val{height:100%;color:var(--java);border-radius:0;box-shadow:0 8px 16px -6px rgba(0,0,0,.45)}
+.gaveta .val-corpo.dois{gap:22px}
+
+@media(max-width:1000px){
+  .fichario{--rim:11px;--orelha:30px;min-height:680px}
+  .fc-capa{flex:0 0 66px}
+  .fc-capa h3{font-size:2.8rem;gap:.18em}
+  .fc-lombada>i{top:calc(14px + (var(--i) - 1) * 66px);height:190px}
+  .fc-lombada>span{left:calc(var(--rim) + 5px);width:15px;height:120px;top:calc(14px + (var(--i) - 1) * 66px + 35px);font-size:8.5px;letter-spacing:.02em}
+  .fc-capa .fc-lombada>i{top:14px}
+  .fc-capa .fc-lombada>span{left:2px;top:31px}
+  .gaveta{left:0}
+  .gv-aba{flex-basis:36px;gap:12px;padding:12px 0}
+  .gv-aba span{font-size:9px}
+  .gv-corpo{padding:8px 8px 8px 8px}
+  .gaveta .val{padding:20px 14px}
+}
+
+/* ===== capa do podcast: Karmel host ===== */
+.host{position:relative;background:#120A0E;color:#FBF7E6;overflow:hidden}
+.host-in{position:relative;display:flex;align-items:center;min-height:clamp(640px,100vh,880px);max-width:1440px;margin:0 auto;padding:70px 6vw}
+.host-txt{position:relative;z-index:1;width:min(520px,100%)}
+.host .host-t{display:flex;flex-direction:column;width:max-content;font-size:clamp(5rem,11vw,10rem);line-height:.82;letter-spacing:-.04em;margin-bottom:30px}
+.host-t span{display:block}
+.host-t em{display:block;position:relative;align-self:flex-end;text-transform:none;font-style:italic;color:#F06CA2;margin:-.66em -.16em 0 0;text-shadow:0 3px 14px rgba(18,10,14,.75)}
+.host-marca{display:flex;align-items:center;gap:20px;border-block:1px solid #CD3973;padding:14px 0;margin-bottom:22px}
+.host-ap{font:400 11px/1.6 var(--mono);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.host-marca img{width:190px;height:auto}
+.host-p{font-size:13px;max-width:44ch;margin-bottom:26px}
+.host-bt{display:flex;flex-wrap:wrap;gap:10px}
+.host .btn-amarelo{background:#CD3973;color:#FBF7E6}
+.host-linha{border:1px solid #F06CA2;color:#F06CA2}
+.host-foto{position:absolute;top:0;bottom:0;right:3vw;aspect-ratio:3/4;margin:0}
+.host-foto img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.host-on{position:absolute;z-index:2;right:28px;top:84px;border:1px solid #F06CA2;color:#F06CA2;background:rgba(18,10,14,.65);padding:6px 14px;font:400 11px/1.6 var(--mono);letter-spacing:.22em;text-transform:uppercase}
+@media(max-width:1000px){
+  .host-in{flex-direction:column;min-height:0;padding:0 24px 56px;text-align:center}
+  .host-foto{position:relative;right:0;order:-1;aspect-ratio:3/4;width:calc(100% + 48px);max-width:560px;flex:none}
+  .host-foto img{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+  .host-txt{width:100%;margin-top:-90px}
+  .host .host-t{font-size:clamp(5rem,28vw,9rem);margin:0 auto 26px}
+  .host-t em{margin-right:-.04em}
+  .host-marca{justify-content:center;gap:12px}
+  .host-ap{letter-spacing:.14em}
+  .host-marca img{width:150px}
+  .host-p{margin-inline:auto}
+  .host-bt{justify-content:center}
+  .host-on{right:14px;top:80px}
+}
+
+/* episódios sem o painel rosa lateral */
+.podcast{display:block;min-height:0}
+.podcast .pod-dir{padding-left:max(28px,calc((100vw - 1180px)/2 + 28px))}
+.podcast .pod-cl-eps{display:block;margin-top:0}
+@media(max-width:1000px){.podcast .pod-dir{padding:40px 0}.podcast .pod-cl-eps{margin:0 24px 12px}}
+
+/* ===== canal no YouTube em um MacBook ===== */
+.canal-yt{background:var(--creme);padding:30px 0 100px;text-align:center}
+.canal-yt h2{line-height:1;margin-bottom:42px;padding:0 16px}
+.canal-yt h2 span{display:block;font:400 clamp(10.5px,1.2vw,14px)/1.7 var(--mono);letter-spacing:.2em;color:var(--terra);margin-bottom:14px}
+.canal-yt h2 b{display:block;font-weight:400;font-size:clamp(2.2rem,7vw,6rem);letter-spacing:-.035em;color:var(--bordo);white-space:nowrap}
+.canal-yt h2 em{text-transform:none}
+.mac{display:block;max-width:860px;margin:0 auto 36px}
+.mac-tela{display:block;position:relative;margin:0 7%;padding:2.2% 1.8% 2.4%;background:#0d0d0f;border-radius:18px 18px 4px 4px;border:2px solid #8d8f94;box-shadow:0 26px 40px -18px rgba(35,24,21,.55)}
+.mac-tela::before{content:"";position:absolute;top:1.1%;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#2c2f36}
+.mac-tela img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.mac-base{display:block;position:relative;height:18px;background:linear-gradient(#e4e5e8,#b4b6bb 55%,#85878d);border-radius:2px 2px 16px 16px}
+.mac-base::before{content:"";position:absolute;top:0;left:50%;width:15%;height:7px;margin-left:-7.5%;background:#989aa0;border-radius:0 0 10px 10px}
+@media(max-width:1000px){.canal-yt{padding:70px 0 80px}.mac-tela{margin:0 3%;border-radius:10px 10px 3px 3px}.mac-base{height:11px}}
 </style>
 </head>
 <body>
@@ -508,14 +619,13 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:46px 0}
 <!-- 1. CAPA -->
 <section class="hero" id="capa">
   <div class="hero-in">
-    <p class="oi" aria-hidden="true">portfólio</p>
-    <h1 class="cap">Karmel</h1>
+    <h1 class="cap" lang="en"><span>Hi, <em>I’m</em></span> <span>Karmel</span></h1>
     <div class="hero-foto">
       <!-- TROCAR A FOTO: substitua img/hero.jpg por outra foto vertical 3:4 (mantenha o nome ou mude o src). -->
-      <img src="img/hero-recorte.webp" width="1500" height="1999" alt="Karmel de vestido bordô, em pé contra uma parede clara, olhando para a câmera" fetchpriority="high">
+      <img src="img/capa-recorte.webp" width="2460" height="2266" alt="Retrato da Karmel de blusa bordô e brinco vermelho, olhando para a câmera" fetchpriority="high">
     </div>
     <div class="hero-esq">
-      <p>Apresentadora, arquiteta e criadora de conteúdo. Eu levo a sua marca para a frente da câmera, com voz, rosto e um olhar treinado para imagem.</p>
+      <p>Apresentadora, arquiteta e creator. Eu levo a sua marca para a frente da câmera, com voz, rosto e um olhar treinado para imagem.</p>
       <div class="botoes">
         <a class="btn btn-bordo" href="#contato">Falar comigo</a>
         <a class="btn btn-linha" href="#trabalhos">Ver os trabalhos</a>
@@ -545,7 +655,7 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:46px 0}
     <div class="rev" style="position:relative">
       <p class="mao" style="font-size:clamp(1.55rem,2.9vw,2.8rem);line-height:1.1;color:#F5EFC6;margin:0 0 6px;white-space:nowrap">oi, pessoas lindas e maravilhosas</p>
       <h2 class="cap">Eu sou a <em>Karmel</em></h2>
-      <p>Sou comunicadora, apresentadora do podcast Karmelizando e criadora de conteúdo. Na frente da câmera, falo com o público com tom de conversa, do jeito que ele entende de primeira.</p>
+      <p>Sou comunicadora, apresentadora do podcast Karmelizando e creator. Na frente da câmera, falo com o público com tom de conversa, do jeito que ele entende de primeira.</p>
       <p>Como arquiteta e urbanista, penso em enquadramento, luz e cenário antes de gravar. Por isso o produto aparece bem posicionado e o vídeo tem acabamento de revista, sem perder o jeito leve de uma simples dica.</p>
       <a class="btn btn-taupe" href="#contato">Falar comigo</a>
       <p class="assina">Karmel</p>
@@ -586,18 +696,44 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:46px 0}
 </section>
 
 <!-- 4B. PODCAST KARMELIZANDO -->
-<section class="podcast" id="podcast">
-  <div class="pod-esq rev">
-    <h2 class="cap">Eu apresento o</h2>
-    <img src="img/podcast-logo.webp" width="700" height="414" loading="lazy" alt="Karmelizando">
-    <p>Podcast gravado em estúdio, com convidados e conversa solta. Aqui ficam os episódios completos e os cortes que mais circulam.</p>
-    <a class="btn btn-amarelo" href="https://www.instagram.com/karmelizando/" target="_blank" rel="noopener">Seguir no Instagram</a>
+<section class="host" id="podcast">
+  <p class="host-on">● No ar</p>
+  <div class="host-in">
+    <div class="host-txt">
+      <h2 class="cap host-t"><span>Karmel</span> <em>host</em></h2>
+      <div class="host-marca">
+        <p class="host-ap">Eu apresento o</p>
+        <img src="img/podcast-logo.webp" width="700" height="414" loading="lazy" alt="Karmelizando">
+      </div>
+      <p class="host-p">Podcast gravado em estúdio, com convidados e conversa solta. Aqui ficam os episódios completos e os cortes que mais circulam.</p>
+      <div class="host-bt">
+        <a class="btn btn-amarelo" href="#episodios">Ver os episódios</a>
+        <a class="btn host-linha" href="https://www.instagram.com/karmelizando/" target="_blank" rel="noopener">Seguir no Instagram</a>
+      </div>
+    </div>
+    <figure class="host-foto">
+      <img src="img/host.webp" width="1700" height="2267" loading="lazy" alt="Karmel no estúdio do podcast Karmelizando, sentada na beira da mesa entre microfones">
+    </figure>
   </div>
+</section>
+
+<section class="podcast" id="episodios">
   <div class="pod-dir rev">
     <p class="pod-cl pod-cl-eps">Episódios completos</p>
     <div class="pod-eps" id="podEps"></div>
     <p class="pod-cl">Cortes</p>
     <div class="pod-cortes" id="podCortes"></div>
+  </div>
+</section>
+
+<section class="canal-yt" aria-labelledby="canalT">
+  <div class="wrap rev">
+    <h2 class="cap" id="canalT"><span>No meu canal do YouTube tem</span> <b>Podcast <em>e muito mais</em></b></h2>
+    <a class="mac" href="https://www.youtube.com/@Karmelsza" target="_blank" rel="noopener" aria-label="Abrir o canal da Karmel no YouTube em outra aba">
+      <span class="mac-tela"><img src="img/canal-youtube.webp" width="1440" height="900" loading="lazy" alt="Página inicial do canal Karmel no YouTube, com vídeos e o podcast Karmelizando"></span>
+      <span class="mac-base" aria-hidden="true"></span>
+    </a>
+    <a class="btn btn-bordo" href="https://www.youtube.com/@Karmelsza?sub_confirmation=1" target="_blank" rel="noopener">Inscreva-se no meu canal</a>
   </div>
 </section>
 
@@ -610,13 +746,9 @@ footer.rod{background:var(--java);color:var(--amarelo);padding:46px 0}
       <p class="sub">Valores base de 2027, ajustados ao escopo de cada projeto.</p>
     </div>
     <div class="pastas" id="servGrid"></div>
-    <div class="val-topo rev">
-      <p class="mini">Valores detalhados</p>
-      <h3 class="cap">Cada serviço, com o <em>seu valor</em></h3>
-    </div>
-    <div class="vals" id="valGrid"></div>
+    <div class="fichario" id="valGrid"></div>
     <p class="nota-serv">Valores base, sujeitos a ajuste conforme escopo, exclusividade, deslocamento e volume de entregas. Atendo São Paulo e todo o Brasil.</p>
-    <a class="btn btn-bordo" href="#contato">Pedir um orçamento</a>
+    <a class="btn btn-bordo" href="#contato">Solicitar um orçamento</a>
   </div>
 </section>
 
@@ -888,7 +1020,7 @@ const CONDICOES = [
   ["Roteiro", "O roteiro ou alinhamento criativo é aprovado pela marca antes da gravação, para dar precisão e evitar refações."]
 ];
 /* Cores das pastas, na ordem: [fundo, texto] */
-const CORES_PASTA = [["#3b2a25","#F5EFC6"],["#9a8270","#FBF7E6"],["#E9E1D1","#4D0E12"],["#D4A59D","#4D0E12"],["#4A2E27","#F5EFC6"],["#6B2421","#F5EFC6"]];
+const CORES_PASTA = [["#4D0E12","#F5EFC6"],["#9a8270","#FBF7E6"],["#E9E1D1","#4D0E12"],["#D4A59D","#4D0E12"],["#4A2E27","#F5EFC6"],["#3b2a25","#F5EFC6"]];
 
 /* MÉTRICAS com contador animado (prints do Instagram Insights de 17 dez 2026) */
 const METRICAS = [
@@ -996,18 +1128,61 @@ const POS_ABA = ["0%","28%","56%"];
 $("#servGrid").innerHTML = SERVICOS.map((s,i) => {
   const c = CORES_PASTA[i % CORES_PASTA.length];
   const col = i % 3, base = i - col;
-  const aba = (k, nivel) => { const j = base + (col + k) % 3; return j < SERVICOS.length ? `<i class="aba ${nivel}" aria-hidden="true" style="--c2:${CORES_PASTA[j % CORES_PASTA.length][0]};--x:${POS_ABA[(col + k) % 3]}"></i>` : ""; };
+  const aba = (k, nivel) => { const j = base + (col + k) % 3; return j < SERVICOS.length ? `<i class="aba ${nivel}" aria-hidden="true" style="--c2:${CORES_PASTA[j % CORES_PASTA.length][0]};--x:${POS_ABA[(col + k) % 3]};--m:var(${["--abaE","--abaM","--abaD"][(col + k) % 3]})"></i>` : ""; };
   return `<article class="pasta" style="--c:${c[0]};--t:${c[1]}">${aba(1,"mid")}${aba(2,"low")}<span class="tab">Nº ${pad(i+1)}</span><h3>${s.t}</h3><p>${s.d}</p><p class="preco">${s.preco}</p><a class="pasta-lnk" href="#serv-${i+1}" aria-label="Ver valores de ${s.t}"></a></article>`;
 }).join("");
-$("#valGrid").innerHTML = SERVICOS.map((s,i) => {
+const FICHAS = SERVICOS.map((s,i) => {
   const c = CORES_PASTA[i % CORES_PASTA.length];
   const item = x => `<li><div class="v-linha"><b>${x[0]}</b><em>${x[1]}</em></div>${x[2] ? `<p>${x[2]}</p>` : ""}</li>`;
   const uni = s.itens.filter(x => x[3] !== "p"), pac = s.itens.filter(x => x[3] === "p");
   const col = (rot, arr, cls) => arr.length ? `<div class="val-col ${cls}"><h4>${rot}</h4><ul>${arr.map(item).join("")}</ul></div>` : "";
   const corpo = `<div class="val-corpo ${uni.length && pac.length ? "dois" : "um"}">${col(s.rotulo || "Unitários", uni, "uni")}${col("Pacotes", pac, "pac")}</div>`;
   const grupo = s.grupo ? `<div class="val-extra"><h4>${s.grupo.titulo}</h4><ul>${s.grupo.itens.map(x => `<li><b>${x[0]}</b><p>${x[1]}</p></li>`).join("")}</ul></div>` : "";
-  return `<article class="val" id="serv-${i+1}" style="--c:${c[0]}"><div class="val-cab"><span class="val-n">Nº ${pad(i+1)}</span><h3>${s.t}</h3><p class="val-sub">${s.sub}</p></div>${corpo}${grupo}</article>`;
-}).join("") + `<article class="val val-cond" id="condicoes" style="--c:#6B2421"><span class="val-n">Combinados</span><h3>Prazos, revisões e pagamento</h3><ul>${CONDICOES.map(x => `<li><div class="v-linha"><b>${x[0]}</b></div><p>${x[1]}</p></li>`).join("")}</ul></article>`;
+  return { id:`serv-${i+1}`, t:s.t, c, html:`<article class="val"><div class="val-cab"><span class="val-n">Nº ${pad(i+1)}</span><h3>${s.t}</h3><p class="val-sub">${s.sub}</p></div>${corpo}${grupo}</article>` };
+});
+FICHAS.push({ id:"condicoes", t:"Combinados", c:["#6B2421","#F5EFC6"], html:`<article class="val val-cond"><span class="val-n">Combinados</span><h3>Prazos, revisões e pagamento</h3><ul>${CONDICOES.map(x => `<li><div class="v-linha"><b>${x[0]}</b></div><p>${x[1]}</p></li>`).join("")}</ul></article>` });
+const FOTOS_PASTA = [1,2,3,4,5,6,7].map(n => `img/pastas/p${n}.webp`);
+$("#valGrid").innerHTML = `
+  <div class="fc fc-capa" style="--c:#4D0E12;--t:#F5EFC6;--i:0">
+    <div class="fc-lombada" aria-hidden="true"><i></i><span>Valores</span></div>
+    <h3><span>Cada serviço</span> <em>com o seu valor</em></h3>
+  </div>` + FICHAS.map((f,i) => `
+  <section class="fc" id="${f.id}" style="--c:${f.c[0]};--t:${f.c[1]};--i:${i+1};--foto:url('${FOTOS_PASTA[i % FOTOS_PASTA.length]}')">
+    <button type="button" class="fc-aba" aria-expanded="false" aria-controls="${f.id}-corpo"><span class="fc-lombada"><i></i><span>${f.t}</span></span></button>
+    <div class="fc-corpo" id="${f.id}-corpo">${f.html}</div>
+  </section>`).join("");
+const semAnim = matchMedia("(prefers-reduced-motion:reduce)");
+const PUXA = { duration:850, easing:"cubic-bezier(.22,.8,.24,1)" };
+let abaAtual = null;
+function fechaFicha(volta){
+  const box = $("#valGrid"), g = box.querySelector(".gaveta"), s = abaAtual;
+  if (!g) return;
+  if (!s){ g.remove(); box.style.minHeight = ""; return; }
+  abaAtual = null;
+  s.querySelector(".fc-aba").setAttribute("aria-expanded", "false");
+  const fim = () => { if (!g.isConnected) return; g.remove(); box.style.minHeight = ""; };
+  if (!volta || semAnim.matches) return fim();
+  g.animate([{ transform:"none" }, { transform:`translateX(${s.offsetLeft - g.offsetLeft}px)` }], { ...PUXA, duration:550, fill:"forwards" }).onfinish = () => { if (!g.isConnected) return; fim(); s.querySelector(".fc-aba").focus({ preventScroll:true }); };
+}
+function abreFicha(s, rola){
+  fechaFicha(false);
+  const box = $("#valGrid"), f = FICHAS.find(x => x.id === s.id), g = document.createElement("div");
+  g.className = "gaveta"; g.style.cssText = `--c:${f.c[0]};--t:${f.c[1]}`;
+  g.innerHTML = `<button type="button" class="gv-aba" aria-label="Fechar ${f.t}"><span class="gv-nome">${f.t}</span><span>Fechar ✕</span></button><div class="gv-corpo">${f.html}</div>`;
+  box.appendChild(g);
+  abaAtual = s;
+  s.querySelector(".fc-aba").setAttribute("aria-expanded", "true");
+  box.style.minHeight = Math.max(box.offsetHeight, g.scrollHeight) + "px";
+  if (!semAnim.matches) g.animate([{ transform:`translateX(${s.offsetLeft - g.offsetLeft}px)` }, { transform:"none" }], PUXA);
+  g.querySelector(".gv-aba").focus({ preventScroll:true });
+  if (rola) box.scrollIntoView({ block:"start" });
+}
+$("#valGrid").addEventListener("click", e => {
+  if (e.target.closest(".gv-aba")) return fechaFicha(true);
+  const b = e.target.closest(".fc-aba"); if (b) abreFicha(b.parentNode, matchMedia("(max-width:1000px)").matches);
+});
+$("#valGrid").addEventListener("keydown", e => { if (e.key === "Escape") fechaFicha(true); });
+document.querySelectorAll(".pasta-lnk").forEach(a => a.addEventListener("click", e => { const el = document.querySelector(a.getAttribute("href")); if (el){ e.preventDefault(); abreFicha(el, true); } }));
 
 /* números */
 $("#metricas").innerHTML = METRICAS.map(m => `<div class="metrica">${numHtml(m)}<span>${m.rot}</span></div>`).join("");
